@@ -230,10 +230,32 @@ function handleProjectAccessRequest() {
     }
 
     setTimeout(() => {
+        autoResizeMessageBox();
         if (formCard) formCard.scrollIntoView({ behavior: "smooth", block: "center" });
         if (nameField) nameField.focus();
     }, 150);
 }
+
+/**
+ * Automatically adjusts the contact textarea height to fit its full content
+ * after layout reflow, eliminating internal scrollbars on load and paste.
+ */
+function autoResizeMessageBox() {
+    const messageField = document.getElementById("message");
+    if (!messageField) return;
+
+    requestAnimationFrame(() => {
+        messageField.style.height = "auto";
+        messageField.style.height = `${messageField.scrollHeight + 4}px`;
+    });
+}
+
+// Grow the textarea automatically as the visitor types
+document.addEventListener("input", (event) => {
+    if (event.target && event.target.id === "message") {
+        autoResizeMessageBox();
+    }
+});
 
 // Run immediately if the new tab opened directly to #contact
 document.addEventListener("DOMContentLoaded", () => {

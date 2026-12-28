@@ -1495,47 +1495,59 @@ p {
 
 /* Make the badge a positioning context */
 .badge-outline[data-tooltip] {
-    position: relative; /* Required for positioning the tooltip */
-    cursor: help;     /* Changes the cursor to a '?' to show it's interactive */
+    position: relative;
+    /* Required for positioning the tooltip */
+    cursor: help;
+    /* Changes the cursor to a '?' to show it's interactive */
 }
 
 /* The tooltip bubble */
 .badge-outline[data-tooltip]::before {
-    content: attr(data-tooltip); /* Pulls text from the data-tooltip attribute */
+    content: attr(data-tooltip);
+    /* Pulls text from the data-tooltip attribute */
     position: absolute;
-    bottom: 125%; /* Position it 25% above the badge */
+    bottom: 125%;
+    /* Position it 25% above the badge */
     left: 50%;
-    transform: translateX(-50%); /* Horizontally center it */
+    transform: translateX(-50%);
+    /* Horizontally center it */
 
     /* Styling */
-    background-color: var(--color-primary); /* Uses your site's primary dark color */
-    color: var(--color-text-light);      /* Uses your site's light text color */
+    background-color: var(--color-primary);
+    /* Uses your site's primary dark color */
+    color: var(--color-text-light);
+    /* Uses your site's light text color */
     padding: var(--spacing-xs) var(--spacing-sm);
     border-radius: 0.5rem;
     font-size: var(--font-size-sm);
     font-weight: 500;
-    white-space: nowrap; /* Keeps the tooltip on one line */
+    white-space: nowrap;
+    /* Keeps the tooltip on one line */
     box-shadow: var(--shadow-card);
-    
+
     /* Hide by default */
     opacity: 0;
     visibility: hidden;
     transition: opacity 0.2s ease, visibility 0.2s ease;
-    z-index: 10; /* Ensures it appears on top of other elements */
+    z-index: 10;
+    /* Ensures it appears on top of other elements */
 }
 
 /* The little triangle arrow */
 .badge-outline[data-tooltip]::after {
     content: '';
     position: absolute;
-    bottom: 125%; /* Position it */
+    bottom: 125%;
+    /* Position it */
     left: 50%;
-    transform: translateX(-50%) translateY(10px); /* Aligns it right below the bubble */
-    
+    transform: translateX(-50%) translateY(10px);
+    /* Aligns it right below the bubble */
+
     /* The triangle trick */
     border: 5px solid transparent;
-    border-top-color: var(--color-primary); /* Must match the bubble's background color */
-    
+    border-top-color: var(--color-primary);
+    /* Must match the bubble's background color */
+
     /* Hide by default */
     opacity: 0;
     visibility: hidden;
@@ -1552,17 +1564,21 @@ p {
 
 /* Target mobile screens (768px and below) */
 @media (max-width: 768px) {
+
     /* 1. Hide the side hardware/code image */
     .hero-image-side {
-        display: none; /* Removes the image from the layout */
+        display: none;
+        /* Removes the image from the layout */
     }
 
     /* 2. Center the main content container */
     .hero-content {
-        flex-direction: column; /* Stacks items vertically */
+        flex-direction: column;
+        /* Stacks items vertically */
         justify-content: center;
         align-items: center;
-        text-align: center; /* Centers all text globally in this section */
+        text-align: center;
+        /* Centers all text globally in this section */
     }
 
     /* 3. Ensure the info container takes full width and centers children */
@@ -1578,4 +1594,11 @@ p {
         justify-content: center;
         width: 100%;
     }
+}
+
+/* Auto-expanding message textarea on the Contact page */
+#message {
+    resize: vertical;
+    min-height: 110px;
+    overflow-y: hidden;
 }

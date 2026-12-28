@@ -308,6 +308,24 @@ export const projectsData = [
         categoryTitle: "Software Projects",
         items: [
             {
+                title: "Offline-First Workout & Progression Tracker (PWA)",
+                type: "Personal Side Project (2026)",
+                company: "Mobile Web Application | iOS & Cross-Platform",
+                icon: "🏋️",
+                status: "In Progress",
+                category: "Frontend & PWA Architecture",
+                description: "Engineered a zero-dependency, offline-first Progressive Web App (PWA) to track a custom 6-day Push/Pull/Legs hypertrophy routine on iOS. Designed with client-side persistence, timestamp-accurate rest timers, and expandable execution cues to streamline logging between sets in low-signal environments.",
+                features: [
+                    "Offline-first asset caching via custom Service Worker (Cache API)",
+                    "Client-side weight persistence (localStorage) with thumb-friendly steppers",
+                    "Timestamp-anchored rest timers resilient to iOS Safari interval throttling",
+                    "Expandable form instruction drawers with direct video demonstration links"
+                ],
+                tags: ["JavaScript (ES6+)", "HTML5", "CSS3", "Service Workers", "PWA", "Vercel"],
+                link: null,
+                linkText: null
+            },
+            {
                 title: "E-commerce Platform with Payment Integration",
                 type: "Professional Project (2025)",
                 company: "Company: Bonn Bonn AB",
@@ -381,7 +399,7 @@ export const certificatesData = [
         date: "March 2026",
         badge: "Professional",
         description: "Certification demonstrating skills managing AI models, agentic AI solutions, and deploying them in production environments.",
-        skills: ["Artificial Intelligence Development", "Agentic AI Solutions", "Meta Prompting","Workflow Management"],
+        skills: ["Artificial Intelligence Development", "Agentic AI Solutions", "Meta Prompting", "Workflow Management"],
         url: "https://coursera.org/share/7c127defea329d2049ceaad2f0114f92"
     }
 ];

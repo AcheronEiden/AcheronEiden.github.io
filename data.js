@@ -314,7 +314,7 @@ export const projectsData = [
                 icon: "🏋️",
                 status: "In Progress",
                 category: "Frontend & PWA Architecture",
-                description: "Engineered a zero-dependency, offline-first Progressive Web App (PWA) to track a custom 6-day Push/Pull/Legs hypertrophy routine on iOS. Designed with client-side persistence, timestamp-accurate rest timers, and expandable execution cues to streamline logging between sets in low-signal environments.",
+                description: "Engineered a zero-dependency, offline-first Progressive Web App (PWA) to track a custom 6-day Push/Pull/Legs hypertrophy routine on iOS. Designed with client-side persistence, timestamp-accurate rest timers, and expandable execution cues to streamline logging between sets in low-signal environments. Live demo link and private repository access available upon request.",
                 features: [
                     "Offline-first asset caching via custom Service Worker (Cache API)",
                     "Client-side weight persistence (localStorage) with thumb-friendly steppers",
@@ -322,8 +322,8 @@ export const projectsData = [
                     "Expandable form instruction drawers with direct video demonstration links"
                 ],
                 tags: ["JavaScript (ES6+)", "HTML5", "CSS3", "Service Workers", "PWA", "Vercel"],
-                link: null,
-                linkText: null
+                link: "#contact",
+                linkText: "Request Access"
             },
             {
                 title: "E-commerce Platform with Payment Integration",

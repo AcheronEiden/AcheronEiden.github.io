@@ -8,7 +8,15 @@ class ResumeWebsite {
         this.setupNavigation();
         this.setupMobileMenu();
         this.setupSmoothScrolling();
-        this.showPage('home');
+        // Check if the page was opened with a specific hash (e.g., #contact) before defaulting to home
+        const initialHash = window.location.hash.substring(1);
+        if (initialHash && document.getElementById(`${initialHash}-page`)) {
+            this.showPage(initialHash);
+            const navLink = document.querySelector(`.nav-link[data-page="${initialHash}"]`);
+            if (navLink) this.setActiveNavLink(navLink);
+        } else {
+            this.showPage('home');
+        }
     }
 
     setupNavigation() {
@@ -106,7 +114,7 @@ class ContactFormManager {
     async handleSubmit(event) {
         event.preventDefault();
         const data = new FormData(event.target);
-        
+
         try {
             const response = await fetch(event.target.action, {
                 method: this.form.method,
@@ -150,7 +158,7 @@ class ResumeManager {
                 e.preventDefault();
                 const action = e.target.dataset.action;
                 const file = e.target.dataset.file;
-                
+
                 if (action === 'download' && file) {
                     const link = document.createElement('a');
                     link.href = file;
@@ -205,4 +213,45 @@ window.addEventListener('resize', () => {
             hamburger.classList.remove('active');
         }
     }
+});
+
+/**
+ * Pre-fills the Formspree message field when a visitor arrives via a project's
+ * "Request Access" link (#contact), or falls back cleanly to the Contact view.
+ */
+function handleProjectAccessRequest() {
+    const messageField = document.getElementById("message");
+    const nameField = document.getElementById("name");
+    const formCard = document.getElementById("form-card");
+
+    if (messageField && !messageField.value.trim()) {
+        messageField.value =
+            "Hello, my name is [Your Name]. I'm interested in looking at your side project PPL Tracker, and I was wondering if you can send me the link to the application.";
+    }
+
+    setTimeout(() => {
+        if (formCard) formCard.scrollIntoView({ behavior: "smooth", block: "center" });
+        if (nameField) nameField.focus();
+    }, 150);
+}
+
+// Run immediately if the new tab opened directly to #contact
+document.addEventListener("DOMContentLoaded", () => {
+    if (window.location.hash === "#contact") {
+        handleProjectAccessRequest();
+    }
+});
+
+// Also handle same-tab clicks if target="_blank" is removed later
+document.addEventListener("click", (event) => {
+    const btn = event.target.closest('a[href="#contact"]');
+    if (!btn || btn.classList.contains("nav-link")) return;
+
+    event.preventDefault();
+    if (window.resumeWebsite) {
+        window.resumeWebsite.showPage("contact");
+        const navLink = document.querySelector('.nav-link[data-page="contact"]');
+        if (navLink) window.resumeWebsite.setActiveNavLink(navLink);
+    }
+    handleProjectAccessRequest();
 });
